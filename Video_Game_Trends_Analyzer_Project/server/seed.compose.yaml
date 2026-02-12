@@ -1,0 +1,32 @@
+services:
+  mongoTemp:
+    image: mongo:8.0
+    ports:
+      - 27017:27017
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=root
+      - MONGO_INITDB_ROOT_PASSWORD=rootpassword
+    volumes:
+      - tempDB:/data/db
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh mongoTemp:27017/test --quiet
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+
+  seedprocess:
+    depends_on:
+      mongoTemp:
+        condition: service_healthy
+    restart: always
+    ports:
+      - 27017:27017
+    build:
+      context: .
+      dockerfile: seed.Dockerfile
+
+volumes:
+  tempDB:
+    external: true
+    name: tempDB-data

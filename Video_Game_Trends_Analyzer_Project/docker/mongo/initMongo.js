@@ -1,4 +1,4 @@
-const dbName = "Video_Game_Trends_Analyzer_Production";
+const dbName = "Video_Game_Trends_Analyzer_Dev";
 const appUser = "appuser";
 const appPass = "apppass";
 

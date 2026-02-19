@@ -1,3 +1,33 @@
+# Running with Docker
+
+## 1. Build and Seed the Database
+
+1) From the project root, run this: `docker compose -f server/seed.compose.yaml up --build`
+2) Check the status with: `docker compose -f server/seed.compose.yaml ps -a`
+
+## 2. Verify the Data
+
+1) Connect to mongo: `docker exec -it server-mongotemp-1 mongosh -u root -p rootpass --authenticationDatabase admin`
+2) Then run this and check if ccollections exist and document counts above 0: 
+    ```text
+    use Video_Game_Trends_Analyzer_Production
+    show collections
+    db.game_sales.countDocuments()
+    db.trends.countDocuments()
+    ```
+
+## 3. Confirm the Data is Stored in a Docker Volume
+
+1) List volumes: `docker volume ls`
+2) Check disk usage under Local Volumes space usage, you should see the project volume and the storage size it is using: `docker system df -v`
+
+## 4. Stop and Remove Containers
+
+1) Stop containers but keep the volume: `docker compose -f server/seed.compose.yaml down`
+2) Remove containers and delete the volume -reset database: `docker compose -f server/seed.compose.yaml down -v --remove-orphans`
+
+---
+
 # 520-Project-Huang-Ng-Kim
 
 **Team:** Jennifer Huang, Yan Chi Ng, Sungeun Kim  

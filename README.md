@@ -5,6 +5,19 @@
 **Section:** 02
 **Semester:** Fall 2025
 
+# Running with Docker
+
+To setup a local Docker volume for the project and seed it, follow these steps:
+
+- Go into the server directory and create a .env file with the following contents
+ATLAS_URI=mongodb://root:rootpassword@mongoTemp:27017/tempDB?authSource=admin
+DB=Video_Game_Trends_Analyzer_Production
+VG_COLLECTION=game_sales
+TRENDS_COLLECTION=trends
+- To build the images and seed the volume, use the command ```docker compose -f seed.compose.yaml up --build -d```
+- To use the mongo shell for the container, use the command ```docker exec -it server-mongoTemp-1 mongosh -u root -p rootpassword --authenticationDatabase admin``` and type ```use Video_Game_Trends_Analyzer_Production```
+
+
 ## Overview
 
 - This web app aims to display data taken from two large datasets — one of global video game sales and another of Google search interest trends — we transform and load the data into MongoDB, then serve it through a Node/Express REST API and visualize it with React through data charts and forms. 

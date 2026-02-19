@@ -12,9 +12,9 @@ const trendsFilepath = path.resolve('data', 'trends.json');
 // so tests can call it after stubbing fs and db
 export async function runSeed() {
   const rawVGSales = await fs.readFile(vgFilepath, 'utf8');
-  const vgsalesData = JSON.parse(rawVGSales);
-  console.log(vgsalesData[0])
-  /*try {
+  //const vgsalesData = JSON.parse(rawVGSales);
+  //console.log(vgsalesData[0])
+  try {
     await db.connect(process.env.DB);
     
     // Load the 2 json files
@@ -74,6 +74,6 @@ export async function runSeed() {
     if (db) {
       db.close();
     }
-  }*/
+  }
 }
 runSeed();

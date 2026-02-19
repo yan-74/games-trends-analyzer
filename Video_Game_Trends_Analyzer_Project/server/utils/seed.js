@@ -70,7 +70,7 @@ export async function runSeed() {
     //clean up at the end
     if (db) {
       db.close();
-    }
+    }lath
   }
 }
 runSeed();

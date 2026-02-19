@@ -22,6 +22,5 @@ services:
     environment:
       ME_CONFIG_MONGODB_SERVER: mongo
 
-
 volumes:
   mongo_data: 

@@ -2,8 +2,8 @@
 
 ## 1. Build and Seed the Database
 
-1) From the project root, run this: `docker compose -f server/seed.compose.yaml up --build`
-2) Check the status with: `docker compose -f server/seed.compose.yaml ps -a`
+1) From the project root, run this: `docker compose -f Video_Game_Trends_Analyzer_Project/server/seed.compose.yaml up --build`
+2) Check the status with: `docker compose -f Video_Game_Trends_Analyzer_Project/server/seed.compose.yaml ps -a`
 
 ## 2. Verify the Data
 

@@ -23,13 +23,13 @@ services:
       - ME_CONFIG_BASICAUTH_PASSWORD=dawson123
       - ME_CONFIG_MONGODB_SERVER=mongo
 
-  serverprocess:
+  app:
     depends_on:
       - mongo
     ports:
       - 8082:3000
     build:
-      context: ./server
+      context: .
       dockerfile: server.Dockerfile
 
 volumes:

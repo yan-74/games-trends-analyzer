@@ -7,16 +7,15 @@
 
 # Running with Docker
 
-To setup a local Docker volume for the project and seed it, follow these steps:
-
-- Go into the server directory and create a .env file with the following contents
-ATLAS_URI=mongodb://root:rootpassword@mongoTemp:27017/tempDB?authSource=admin
+- To setup a local Docker volume for the project and seed it, go into the server directory and create a .env file with the following contents:
+ATLAS_URI=mongodb://root:rootpassword@mongo:27017/tempDB?authSource=admin
 DB=Video_Game_Trends_Analyzer_Production
 VG_COLLECTION=game_sales
 TRENDS_COLLECTION=trends
 - To build the images and seed the volume, use the command ```docker compose -f seed.compose.yaml up --build -d```
-- To use the mongo shell for the container, use the command ```docker exec -it server-mongoTemp-1 mongosh -u root -p rootpassword --authenticationDatabase admin``` and type ```use Video_Game_Trends_Analyzer_Production```
-
+- Once the database is seeded, go back to the root directory and run docker compose up -d to start the app container, mongo container, and mongo-admin-ui container.
+- To view the mongo admin ui, open http://localhost:8081 and use username admin-ui-user with password dawson123 to login 
+- To open the app, go to http://localhost:8082 to see both front-end and back-end working successfully.
 
 ## Overview
 

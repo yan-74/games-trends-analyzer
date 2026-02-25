@@ -1,20 +1,45 @@
 # Running with Docker Compose - Local Mongodb
 
 ## 1. Create a .env file in project root
-```text
-ATLAS_URI=mongodb://root:rootpass@mongo:27017/Video_Game_Trends_Analyzer_Production?authSource=admin
-DB=Video_Game_Trends_Analyzer_Production
-VG_COLLECTION=game_sales
-TRENDS_COLLECTION=trends
-PORT=3000
-```
+Docker Compose reads environment variables from a .env file located in the same folder as compose.yaml.
+
+1. Create a file named `.env` in the project root.
+    > example:
+    >> ```text
+        ATLAS_URI=mongodb://root:rootpass@mongo:27017/Video_Game_Trends_Analyzer_Production?authSource=admin
+        DB=Video_Game_Trends_Analyzer_Production
+        VG_COLLECTION=game_sales
+        TRENDS_COLLECTION=trends
+        PORT=3000
+        ```
+    
+    > ATLAS_URI: This is the MongoDB connection string. Instead of MongoDB Atlas, connect to the local Mongo container. The hostname mongo works because Docker Compose create a shared network and allows services to reach each other by service name.
+    > DB: Database name used by the app
+    > VG_COLLECTION / TRENDS_COLLECTION: Collection names used in the API.
+    > PORT: The port the Express server listens on inside the container
 
 ## 2. Start services
 docker compose up --build
 
+> This starts MongoDB, Mongo Express, Express API server
+
 ## 3. Verify API works
 curl http://localhost:3000/api/sales/years
 curl http://localhost:3000/api/sales/global/2006
+
+## 4. Verify it is using local MongoDB
+
+1. Start services
+    > docker compose up -d
+2. Test an endpoint
+    > curl http://localhost:3000/api/sales/global/2006
+3. Stop Mongo container
+    > docker compose stop mongo
+4. Restart server
+    > docker compose restart server
+5. Test again
+    > curl http://localhost:3000/api/sales/global/2006
+    > The request should now fail, confirming the server is querying the local Mongo container.
 
 ## 4. Mongo admin UI
 Open http://localhost:8081

@@ -11,9 +11,6 @@ const trendsFilepath = path.resolve('data', 'trends.json');
 // Wrap current seeding code in exported function runSeed() 
 // so tests can call it after stubbing fs and db
 export async function runSeed() {
-  const rawVGSales = await fs.readFile(vgFilepath, 'utf8');
-  //const vgsalesData = JSON.parse(rawVGSales);
-  //console.log(vgsalesData[0])
   try {
     await db.connect(process.env.DB);
     

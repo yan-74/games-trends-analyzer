@@ -1,3 +1,23 @@
+# Running client and server with Docker Compose
+
+## 1. Start
+docker compose up --build
+
+## 2. Frontend
+Open http://localhost:5173
+
+## 3. API test
+curl http://localhost:3000/api/docs.json
+
+## 4. Service logs
+docker compose logs client
+docker compose logs server
+
+## 5. Stop
+docker compose down
+
+---
+
 # Running with Docker Compose - Local Mongodb
 
 ## 1. Create a .env file in project root

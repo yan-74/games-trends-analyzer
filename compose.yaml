@@ -37,7 +37,20 @@ services:
       - .env
     depends_on:
       - mongo
-
+  
+  client:
+    container_name: vgt-client
+    build:
+      context: .
+      dockerfile: client.Dockerfile
+    ports:
+      - "5173:5173"
+    depends_on:
+      # make Docker start the server container before the client container
+      - server
+    environment:
+      # so vite proxy hit the express service name on the compose network
+      VITE_PROXY_TARGET: http://server:3000
 
 volumes:
   vgt-data:

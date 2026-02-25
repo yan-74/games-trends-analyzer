@@ -1,4 +1,31 @@
-# Running with Docker
+# Running with Docker Compose - Local Mongodb
+
+## 1. Create a .env file in project root
+```text
+ATLAS_URI=mongodb://root:rootpass@mongo:27017/Video_Game_Trends_Analyzer_Production?authSource=admin
+DB=Video_Game_Trends_Analyzer_Production
+VG_COLLECTION=game_sales
+TRENDS_COLLECTION=trends
+PORT=3000
+```
+
+## 2. Start services
+docker compose up --build
+
+## 3. Verify API works
+curl http://localhost:3000/api/sales/years
+curl http://localhost:3000/api/sales/global/2006
+
+## 4. Mongo admin UI
+Open http://localhost:8081
+Login with the mongo-express basic auth values from compose.yaml
+
+## 4. Stop services
+docker compose down
+
+---
+
+# Running with Docker - Seed the database
 
 ## 1. Build and Seed the Database
 

@@ -26,6 +26,14 @@ services:
       ME_CONFIG_BASICAUTH_PASSWORD: secret
     depends_on:
       - mongo
+  
+  server:
+    build:
+      context: .
+      dockerfile: server.Dockerfile
+    ports:
+      - "3000:3000"
+
 
 volumes:
   vgt-data:

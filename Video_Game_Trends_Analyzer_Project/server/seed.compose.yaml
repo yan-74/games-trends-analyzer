@@ -1,0 +1,32 @@
+services:
+  mongotemp:
+    image: mongo:8.0
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: rootpass
+      MONGO_INITDB_DATABASE: Video_Game_Trends_Analyzer_Production
+    volumes:
+      - projectData:/data/db
+      - ../docker/mongo/initMongo.js:/docker-entrypoint-initdb.d/initMongo.js:ro
+    healthcheck:
+      test: ["CMD-SHELL", "echo 'db.runCommand(\"ping\").ok' | mongosh -u root -p rootpass --authenticationDatabase admin localhost:27017/admin --quiet"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+
+  seedprocess:
+    build:
+      context: .
+      dockerfile: seed.Dockerfile
+    depends_on:
+      mongotemp:
+        condition: service_healthy
+    command: ["node", "utils/seed.js"]
+
+volumes:
+  projectData:
+    external: true
+    name: vgt-data

@@ -5,14 +5,14 @@ import process from 'node:process';
 
 const port = process.env.PORT || 3000;
 
-try{
+try {
     // await db.connect("Video_Game_Trends_Analyzer_Production");
     await db.connect(process.env.DB);
     await db.setCollection(process.env.VG_COLLECTION);
     //check db collection is not empty
     const count = await db.collection.countDocuments();
-    
-    if(count === 0){
+
+    if (count === 0) {
         console.log('Database collection is empty, aborting')
         process.exit(1)
     }
@@ -23,13 +23,22 @@ try{
     });
     //shut down server gracefully
     process.on('SIGINT', () => {
-      console.debug('SIGINT signal received: closing HTTP server');
-      server.close(() => {
-        console.debug('HTTP server closed');
-        process.exit(0);
-      });
+        console.debug('SIGINT signal received: closing HTTP server');
+        server.close(() => {
+            console.debug('HTTP server closed');
+            process.exit(0);
+        });
     });
-} catch (error){
+    //shut down server gracefully
+    process.on('SIGTERM', async () => {
+        console.log('SIGTERM received: shutting down server gracefully');
+        await db.close();
+        server.close(() => {
+            console.log('Server closed.');
+            process.exit(0);
+        });
+    });
+} catch (error) {
     console.error('Failed to start server:', error)
     process.exit(1);
 }

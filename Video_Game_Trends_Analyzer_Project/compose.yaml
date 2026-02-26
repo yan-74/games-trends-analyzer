@@ -1,0 +1,26 @@
+services:
+  mongo:
+    image: mongo:8.2
+    container_name: vgt_mongo
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: rootpassword
+      MONGO_INITDB_DATABASE: Video_Game_Trends_Analyzer_Production
+    volumes:
+      - mongo_data:/data/db
+  mongo-express:
+    image: mongo-express
+    depends_on:
+      - mongo
+    restart: always
+    ports:
+      - "8081:8081"
+    env_file:
+      - .env
+    environment:
+      ME_CONFIG_MONGODB_SERVER: mongo
+
+volumes:
+  mongo_data: 

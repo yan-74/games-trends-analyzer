@@ -1,9 +1,9 @@
 /* eslint-disable camelcase */
-import {db} from '../db/db.js';
+import { db } from '../db/db.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-// process.loadEnvFile(path.resolve('.env'));
+process.loadEnvFile(path.resolve('.env'));
 
 const vgFilepath = path.resolve('data', 'vgsales.json');
 const trendsFilepath = path.resolve('data', 'trends.json');
@@ -13,13 +13,13 @@ const trendsFilepath = path.resolve('data', 'trends.json');
 export async function runSeed() {
   try {
     await db.connect(process.env.DB);
-    
+
     // Load the 2 json files
     const rawVGSales = await fs.readFile(vgFilepath, 'utf8');
     const vgsalesData = JSON.parse(rawVGSales);
     const rawGoogTrends = await fs.readFile(trendsFilepath, 'utf8');
     const trendsData = JSON.parse(rawGoogTrends);
-    
+
     // Insert in Video Game collection
     await db.setCollection(process.env.VG_COLLECTION);
     const vgSalesNum = await db.createMany(vgsalesData);
@@ -28,7 +28,7 @@ export async function runSeed() {
     await db.setCollection(process.env.TRENDS_COLLECTION);
     const trendsNum = await db.createMany(trendsData);
     console.log(`Inserted ${trendsNum} Google query data.`);
-    
+
     //get collection obj to use createIndex()
     const gamesCol = db.db.collection(process.env.VG_COLLECTION);
     const trendsCol = db.db.collection(process.env.TRENDS_COLLECTION);
@@ -57,7 +57,7 @@ export async function runSeed() {
     await trendsCol.createIndex({ year: 1, country_code: 1, category_en: 1 });
 
     console.log('indexes created successfully');
-  
+
   } catch (e) {
     if (process.env.NODE_ENV === 'test') {
       console.error('could not seed -test');
@@ -65,7 +65,7 @@ export async function runSeed() {
       console.error('could not seed');
       console.dir(e);
     }
-  
+
   } finally {
     //clean up at the end
     if (db) {
@@ -73,4 +73,4 @@ export async function runSeed() {
     }
   }
 }
-// runSeed();
+runSeed();
